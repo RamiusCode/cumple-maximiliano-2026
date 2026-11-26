@@ -1,0 +1,164 @@
+---
+// FechaEvento.astro - XV Años Varón Edition ✨
+---
+
+<section class="px-4">
+  <div class="max-w-2xl mx-auto text-center">
+    <!-- Texto acompáñanos -->
+    <div class="mb-6" id="texto-invitacion-container">
+      <div id="texto-invitacion">
+        <p
+          class="font-cormorant text-2xl sm:text-3xl md:text-4xl leading-relaxed text-center texto-invitacion"
+        >
+          Acompáñanos este día<br />tan especial
+        </p>
+      </div>
+    </div>
+
+    <!-- Fecha -->
+    <div class="relative max-w-md mx-auto" id="fecha-evento">
+      <div class="flex items-center justify-center gap-4 md:gap-6">
+        <!-- SÁBADO -->
+        <div class="flex flex-col items-center w-24 md:w-28">
+          <div class="w-full h-px linea-fecha mb-2"></div>
+          <span
+            class="font-cormorant text-xl md:text-lg uppercase tracking-wider font-bold text-center dia-mes"
+          >
+            MIÉRCOLES
+          </span>
+          <div class="w-full h-px linea-fecha mt-2"></div>
+        </div>
+
+        <!-- Número día -->
+        <div
+          class="flex items-center justify-center min-w-[80px] md:min-w-[100px]"
+        >
+          <span class="font-cormorant text-7xl md:text-8xl font-bold numero-dia"
+            >09</span
+          >
+        </div>
+
+        <!-- MARZO -->
+        <div class="flex flex-col items-center w-24 md:w-28">
+          <div class="w-full h-px linea-fecha mb-2"></div>
+          <span
+            class="font-cormorant text-xl md:text-lg uppercase tracking-wider font-bold text-center dia-mes"
+          >
+            DICIEMBRE
+          </span>
+          <div class="w-full h-px linea-fecha mt-2"></div>
+        </div>
+      </div>
+
+      <!-- Año -->
+      <div class="mt-2 flex justify-center" id="anio-evento">
+        <p class="font-cormorant text-3xl md:text-4xl font-bold anio-texto">
+          2026
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { entradaNeon } from "../scripts/entrada";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    entradaNeon({
+      partes: [
+        { sel: "#texto-invitacion", lado: "izq" },
+        { sel: "#fecha-evento > div:first-child > div:nth-child(1)", lado: "izq" },
+        { sel: "#fecha-evento > div:first-child > div:nth-child(2)", lado: "centro" },
+        { sel: "#fecha-evento > div:first-child > div:nth-child(3)", lado: "der" },
+        { sel: "#anio-evento", lado: "centro" },
+      ],
+      alEntrar: () => {
+        // Pulso neón en número del día
+        gsap.to(".numero-dia", {
+          textShadow:
+            "0 0 20px rgba(34, 255, 102,1), 0 0 40px rgba(34, 255, 102,0.6), 0 0 80px rgba(34, 255, 102,0.3)",
+          duration: 2,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          delay: 1,
+        });
+      },
+    });
+  });
+</script>
+
+<style>
+  /* ─── TEXTO ACOMPÁÑANOS ─── */
+  .texto-invitacion {
+    color: #ffffff;
+    text-shadow:
+      0 0 8px rgba(34, 255, 102, 0.5),
+      0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ─── SÁBADO / MARZO ─── */
+  .dia-mes {
+    color: #b6ff3b;
+    text-shadow:
+      0 0 6px #ffffff,
+      0 0 14px #22ff66,
+      0 0 28px rgba(182, 255, 59, 0.5);
+  }
+
+  /* ─── NÚMERO 28 ─── */
+  .numero-dia {
+    color: #ffffff;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px #22ff66,
+      0 0 22px #22ff66,
+      0 0 45px #0fa03c,
+      0 0 80px #0a7a2c;
+    animation: neonKF 3s ease-in-out infinite;
+  }
+
+  /* ─── AÑO ─── */
+  .anio-texto {
+    color: #ffffff;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px #22ff66,
+      0 0 20px #22ff66;
+    opacity: 0.85;
+  }
+
+  /* ─── LÍNEAS ─── */
+  .linea-fecha {
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(34, 255, 102, 0.7),
+      rgba(182, 255, 59, 0.5),
+      rgba(34, 255, 102, 0.7),
+      transparent
+    );
+    opacity: 0.8;
+  }
+
+  /* ─── NEÓN KEYFRAME ─── */
+  @keyframes neonKF {
+    0%,
+    100% {
+      text-shadow:
+        0 0 4px #ffffff,
+        0 0 10px #22ff66,
+        0 0 22px #22ff66,
+        0 0 45px #0fa03c,
+        0 0 80px #0a7a2c;
+    }
+    50% {
+      text-shadow:
+        0 0 2px #ffffff,
+        0 0 6px #14c04a,
+        0 0 14px #0e9038,
+        0 0 28px #085a20;
+    }
+  }
+</style>

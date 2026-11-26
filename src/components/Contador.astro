@@ -1,0 +1,287 @@
+---
+// Contador.astro - XV Años Varón Edition ✨ (reloj digital / marcador)
+---
+
+<section class="py-6 md:py-16 relative overflow-hidden">
+  <!-- TÍTULO -->
+  <div class="text-center mb-5 md:mb-10" id="titulo-contador">
+    <h2
+      class="font-charm text-4xl md:text-5xl lg:text-6xl font-bold titulo-animado"
+    >
+      Faltan
+    </h2>
+  </div>
+
+  <div class="max-w-3xl mx-auto relative px-4">
+    <!-- MARCADOR -->
+    <div class="marcador" id="card-contador">
+      <!-- Tornillos de las esquinas -->
+      <span class="tornillo t1"></span>
+      <span class="tornillo t2"></span>
+      <span class="tornillo t3"></span>
+      <span class="tornillo t4"></span>
+
+      <div class="marcador-fila" id="contador-container">
+        <!-- DÍAS -->
+        <div class="celda celda-izq">
+          <div class="font-charm numero-cnt" id="dias">00</div>
+          <div class="font-charm etiqueta-cnt">Días</div>
+        </div>
+
+        <div class="font-charm dos-puntos">:</div>
+
+        <!-- HORAS -->
+        <div class="celda celda-izq">
+          <div class="font-charm numero-cnt" id="horas">00</div>
+          <div class="font-charm etiqueta-cnt">Horas</div>
+        </div>
+
+        <div class="font-charm dos-puntos">:</div>
+
+        <!-- MINUTOS -->
+        <div class="celda celda-der">
+          <div class="font-charm numero-cnt" id="minutos">00</div>
+          <div class="font-charm etiqueta-cnt">Min</div>
+        </div>
+
+        <div class="font-charm dos-puntos">:</div>
+
+        <!-- SEGUNDOS -->
+        <div class="celda celda-der">
+          <div class="font-charm numero-cnt" id="segundos">00</div>
+          <div class="font-charm etiqueta-cnt">Seg</div>
+        </div>
+      </div>
+
+      <!-- Línea de luz que recorre el marcador -->
+      <span class="barrido"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { entradaNeon } from "../scripts/entrada";
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      // ═══════════════════════════════════════════════════════
+      // ⭐ FECHA DEL EVENTO ⭐
+      // ═══════════════════════════════════════════════════════
+      const fechaEvento = new Date("2026-12-09T19:30:00").getTime();
+      // ═══════════════════════════════════════════════════════
+
+      function actualizarContador() {
+        const ahora = new Date().getTime();
+        const diferencia = fechaEvento - ahora;
+
+        const diasEl = document.getElementById("dias");
+        const horasEl = document.getElementById("horas");
+        const minutosEl = document.getElementById("minutos");
+        const segundosEl = document.getElementById("segundos");
+
+        if (diferencia > 0) {
+          const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+          const horas = Math.floor(
+            (diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const minutos = Math.floor(
+            (diferencia % (1000 * 60 * 60)) / (1000 * 60),
+          );
+          const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+          if (diasEl) diasEl.textContent = String(dias).padStart(2, "0");
+          if (horasEl) horasEl.textContent = String(horas).padStart(2, "0");
+          if (minutosEl)
+            minutosEl.textContent = String(minutos).padStart(2, "0");
+          if (segundosEl)
+            segundosEl.textContent = String(segundos).padStart(2, "0");
+        } else {
+          [diasEl, horasEl, minutosEl, segundosEl].forEach((el) => {
+            if (el) el.textContent = "00";
+          });
+        }
+      }
+
+      actualizarContador();
+      setInterval(actualizarContador, 1000);
+
+      // ✨ ANIMACIÓN DE ENTRADA (compartida)
+      entradaNeon({
+        contenedor: "#card-contador",
+        partes: [
+          { sel: "#titulo-contador", lado: "izq" },
+          { sel: ".celda-izq", lado: "izq" },
+          { sel: ".celda-der", lado: "der" },
+        ],
+      });
+
+      // 🌟 TÍTULO CON PULSO
+      gsap.to(".titulo-animado", {
+        scale: 1.04,
+        textShadow:
+          "0 0 30px rgba(182, 255, 59,0.8), 0 0 60px rgba(182, 255, 59,0.4)",
+        duration: 2.5,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+      });
+    });
+  }
+</script>
+
+<style>
+  /* ═══════════════════════════════════════
+     PALETA: #b6ff3b + #22ff66 + #ffffff
+  ═══════════════════════════════════════ */
+
+  /* ─── MARCADOR ─── */
+  .marcador {
+    position: relative;
+    overflow: hidden;
+    padding: 22px 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 32, 15, 0.88) 0%,
+      rgba(6, 45, 22, 0.82) 100%
+    );
+    border: 2px solid rgba(182, 255, 59, 0.75);
+    box-shadow:
+      0 0 14px rgba(182, 255, 59, 0.55),
+      0 0 36px rgba(34, 255, 102, 0.35),
+      inset 0 0 22px rgba(182, 255, 59, 0.15);
+  }
+
+  /* Rejilla de pantalla LED */
+  .marcador::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(182, 255, 59, 0.05) 0px,
+      rgba(182, 255, 59, 0.05) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    pointer-events: none;
+  }
+
+  .marcador-fila {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .celda {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    flex: 1 1 0;
+    max-width: 120px;
+  }
+
+  /* ─── NÚMEROS ─── */
+  .numero-cnt {
+    font-size: clamp(2.4rem, 11vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    text-shadow:
+      0 0 6px #ffffff,
+      0 0 14px #b6ff3b,
+      0 0 28px #22ff66;
+  }
+
+  /* ─── DOS PUNTOS QUE PARPADEAN ─── */
+  .dos-puntos {
+    font-size: clamp(2rem, 9vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #b6ff3b;
+    text-shadow:
+      0 0 8px #b6ff3b,
+      0 0 18px #22ff66;
+    animation: parpadeo 1s steps(1, end) infinite;
+  }
+
+  @keyframes parpadeo {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.15;
+    }
+  }
+
+  /* ─── ETIQUETAS ─── */
+  .etiqueta-cnt {
+    margin-top: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: clamp(0.85rem, 3.6vw, 1.15rem);
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(182, 255, 59, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    text-shadow: 0 0 8px rgba(182, 255, 59, 0.6);
+    white-space: nowrap;
+  }
+
+  /* ─── TÍTULO "Faltan" ─── */
+  .titulo-animado {
+    color: #ffffff;
+    text-shadow:
+      0 0 20px rgba(182, 255, 59, 0.9),
+      0 0 40px rgba(182, 255, 59, 0.5),
+      0 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── TORNILLOS DE LAS ESQUINAS ─── */
+  .tornillo {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b6ff3b;
+    box-shadow: 0 0 6px 2px rgba(182, 255, 59, 0.6);
+  }
+  .t1 { top: 8px; left: 8px; }
+  .t2 { top: 8px; right: 8px; }
+  .t3 { bottom: 8px; left: 8px; }
+  .t4 { bottom: 8px; right: 8px; }
+
+  /* ─── LÍNEA DE LUZ QUE RECORRE ─── */
+  .barrido {
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(182, 255, 59, 0.18),
+      transparent
+    );
+    transform: skewX(-20deg);
+    animation: barrer 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes barrer {
+    0% {
+      left: -40%;
+    }
+    60%,
+    100% {
+      left: 130%;
+    }
+  }
+</style>
