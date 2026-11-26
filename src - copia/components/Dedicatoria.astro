@@ -1,0 +1,34 @@
+<section class="pt-2 pb-8 px-4 relative">
+  <div class="max-w-3xl mx-auto">
+    <!-- ── Separador superior: notas + esferas disco ── -->
+
+    <!-- ── Texto dedicatoria ── -->
+    <div class="text-center px-4">
+      <h2
+        class="font-cormorant text-xl sm:text-xl md:text-2xl texto-dedicatoria leading-relaxed"
+        id="texto-ded"
+      >
+        Te invito a celebrar mis 15 años con una cena muy especial,
+        y nada me haría más feliz que compartirla contigo.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { entradaNeon } from "../scripts/entrada";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    entradaNeon({ partes: ["#texto-ded"] });
+  });
+</script>
+
+<style>
+  /* Texto dedicatoria: cian con brillo suave */
+  .texto-dedicatoria {
+    color: #b6ff3b;
+    text-shadow:
+      0 0 8px rgba(182, 255, 59, 0.55),
+      0 0 20px rgba(150, 220, 40, 0.25);
+  }
+</style>

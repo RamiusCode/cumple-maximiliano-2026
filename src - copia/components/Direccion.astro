@@ -1,0 +1,301 @@
+---
+// Direccion.astro - XV Años Varón Edition ✨
+---
+
+<section class="py-8 px-4 relative">
+  <div class="max-w-xl mx-auto text-center relative">
+    <!-- TÍTULO -->
+    <div class="mb-5" id="titulo-direccion">
+      <h2 class="font-great-vibes titulo-dir">Te espero a cenar</h2>
+    </div>
+
+    <!-- FOTO DEL LUGAR -->
+    <div class="flex justify-center mb-6" id="icono-direccion">
+      <div class="foto-lugar">
+        <img
+          src="/imagenes/direccion.png"
+          alt="Brazza Rodizio y Churrasquería"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="mb-6" id="info-direccion">
+      <p class="font-cormorant nombre-lugar">BRAZZA</p>
+      <p class="font-cormorant tipo-lugar">Rodizio y Churrasquería</p>
+
+      <p class="font-cormorant direccion-lugar">
+        <svg
+          class="icono-pin"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          width="20"
+          height="20"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"
+          ></path>
+        </svg>
+        4to anillo Av. Bánzer
+      </p>
+
+      <p class="font-cormorant hora-dir">7:30 pm</p>
+    </div>
+
+    <!-- BOTÓN -->
+    <div class="flex justify-center" id="boton-ubicacion">
+      <a
+        href="https://maps.app.goo.gl/GiQZHR8YZLkdVSFh9"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="boton-ubicacion-custom group"
+        style="white-space:nowrap;"
+      >
+        <svg
+          class="boton-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"
+          ></path>
+        </svg>
+        <span
+          class="font-cormorant text-lg font-bold boton-texto"
+          style="white-space:nowrap;">Ver Ubicación</span
+        >
+        <span class="boton-brillo"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { entradaNeon } from "../scripts/entrada";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    entradaNeon({
+      partes: [
+        "#titulo-direccion",
+        "#icono-direccion",
+        "#info-direccion .nombre-lugar",
+        "#info-direccion .tipo-lugar",
+        "#info-direccion .direccion-lugar",
+        "#info-direccion .hora-dir",
+        "#boton-ubicacion",
+      ],
+      alEntrar: () => {
+        // Pulso icono
+        gsap.to(".icono-pin", {
+          filter:
+            "drop-shadow(0 0 14px rgba(34, 255, 102,1)) drop-shadow(0 0 28px rgba(34, 255, 102,0.6))",
+          duration: 2,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          delay: 1,
+        });
+        // Pulso botón
+        gsap.to(".boton-ubicacion-custom", {
+          boxShadow:
+            "0 0 24px rgba(34, 255, 102,0.8), 0 0 48px rgba(34, 255, 102,0.3)",
+          duration: 2,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          delay: 1.5,
+        });
+      },
+    });
+  });
+</script>
+
+<style>
+  /* ─── TÍTULO ─── */
+  .titulo-dir {
+    color: #ffffff;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px #22ff66,
+      0 0 22px #22ff66,
+      0 0 45px #0fa03c;
+    animation: neonKF 3s ease-in-out infinite;
+    font-size: clamp(2.6rem, 10vw, 3.4rem);
+    line-height: 1.1;
+  }
+
+  /* ─── FOTO DEL LUGAR ─── */
+  .foto-lugar {
+    position: relative;
+    width: min(100%, 340px);
+    padding: 4px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #b6ff3b, #22ff66 50%, #b6ff3b);
+    box-shadow:
+      0 0 18px rgba(34, 255, 102, 0.6),
+      0 0 40px rgba(182, 255, 59, 0.25);
+    transform: rotate(-2deg);
+  }
+  .foto-lugar img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+
+  /* ─── ICONO PIN ─── */
+  .icono-pin {
+    flex-shrink: 0;
+    color: #22ff66;
+    filter: drop-shadow(0 0 8px rgba(34, 255, 102, 0.9))
+      drop-shadow(0 0 20px rgba(34, 255, 102, 0.5))
+      drop-shadow(0 0 4px rgba(182, 255, 59, 0.3));
+    transition: filter 0.3s ease;
+  }
+
+  /* ─── NOMBRE DEL LUGAR ─── */
+  .nombre-lugar {
+    color: #ffffff;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px #22ff66,
+      0 0 22px #22ff66,
+      0 0 45px #0fa03c;
+    animation: neonKF 3s ease-in-out infinite;
+    font-size: clamp(2.8rem, 12vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1;
+    padding-left: 0.18em;
+  }
+
+  .tipo-lugar {
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(182, 255, 59, 0.5);
+  }
+
+  .direccion-lugar {
+    margin-top: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  /* ─── HORA ─── */
+  .hora-dir {
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 4px 22px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(182, 255, 59, 0.6);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: rgba(182, 255, 59, 0.9);
+    text-shadow:
+      0 0 10px rgba(182, 255, 59, 0.7),
+      0 0 22px rgba(182, 255, 59, 0.4),
+      0 0 8px rgba(34, 255, 102, 0.3);
+  }
+
+  /* ─── BOTÓN ─── */
+  .boton-ubicacion-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 255, 102, 0.2) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(34, 255, 102, 0.2) 100%
+    );
+    border: 1.5px solid rgba(34, 255, 102, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      0 0 16px rgba(34, 255, 102, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .boton-ubicacion-custom:hover {
+    transform: scale(1.06) translateY(-2px);
+    border-color: rgba(34, 255, 102, 0.95);
+  }
+
+  .boton-icon {
+    width: 22px;
+    height: 22px;
+    color: #22ff66;
+    filter: drop-shadow(0 0 6px rgba(34, 255, 102, 0.9));
+    flex-shrink: 0;
+  }
+
+  .boton-texto {
+    color: #ffffff;
+    text-shadow:
+      0 0 10px rgba(34, 255, 102, 0.7),
+      0 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .boton-brillo {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+  }
+  .boton-ubicacion-custom:hover .boton-brillo {
+    left: 125%;
+  }
+
+  /* ─── NEÓN ─── */
+  @keyframes neonKF {
+    0%,
+    100% {
+      text-shadow:
+        0 0 4px #fff,
+        0 0 10px #22ff66,
+        0 0 22px #22ff66,
+        0 0 45px #0fa03c;
+    }
+    50% {
+      text-shadow:
+        0 0 2px #fff,
+        0 0 6px #14c04a,
+        0 0 14px #0e9038;
+    }
+  }
+</style>

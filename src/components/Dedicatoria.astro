@@ -8,7 +8,9 @@
         class="font-cormorant text-xl sm:text-xl md:text-2xl texto-dedicatoria leading-relaxed"
         id="texto-ded"
       >
-        Te invito a celebrar mis 15 años con una cena muy especial,
+        Te invito a celebrar<br />
+        <span class="font-great-vibes resaltado-neon">mis 15 años</span><br />
+        con una cena muy especial,
         y nada me haría más feliz que compartirla contigo.
       </h2>
     </div>
@@ -24,6 +26,38 @@
 </script>
 
 <style>
+  /* "mis 15 años" con la misma letra y brillo del nombre de la portada */
+  .resaltado-neon {
+    display: inline-block;
+    font-size: 2.2em;
+    line-height: 1.2;
+    font-style: normal;
+    color: #ffffff;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px #22ff66,
+      0 0 22px #22ff66,
+      0 0 45px #0fa03c,
+      0 0 80px #0a7a2c;
+    animation: neonDed 3s ease-in-out infinite;
+  }
+  @keyframes neonDed {
+    0%, 100% {
+      text-shadow:
+        0 0 4px #ffffff,
+        0 0 10px #22ff66,
+        0 0 22px #22ff66,
+        0 0 45px #0fa03c,
+        0 0 80px #0a7a2c;
+    }
+    50% {
+      text-shadow:
+        0 0 2px #ffffff,
+        0 0 6px #14c04a,
+        0 0 14px #0e9038,
+        0 0 28px #085a20;
+    }
+  }
   /* Texto dedicatoria: cian con brillo suave */
   .texto-dedicatoria {
     color: #b6ff3b;
