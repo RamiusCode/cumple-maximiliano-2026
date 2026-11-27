@@ -4,17 +4,6 @@
 
 <section class="px-4">
   <div class="max-w-2xl mx-auto text-center">
-    <!-- Texto acompáñanos -->
-    <div class="mb-6" id="texto-invitacion-container">
-      <div id="texto-invitacion">
-        <p
-          class="font-cormorant text-2xl sm:text-3xl md:text-4xl leading-relaxed text-center texto-invitacion"
-        >
-          Acompáñanos este día<br />tan especial
-        </p>
-      </div>
-    </div>
-
     <!-- Fecha -->
     <div class="relative max-w-md mx-auto" id="fecha-evento">
       <div class="flex items-center justify-center gap-4 md:gap-6">
@@ -67,7 +56,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     entradaNeon({
       partes: [
-        { sel: "#texto-invitacion", lado: "izq" },
         { sel: "#fecha-evento > div:first-child > div:nth-child(1)", lado: "izq" },
         { sel: "#fecha-evento > div:first-child > div:nth-child(2)", lado: "centro" },
         { sel: "#fecha-evento > div:first-child > div:nth-child(3)", lado: "der" },
@@ -90,14 +78,6 @@
 </script>
 
 <style>
-  /* ─── TEXTO ACOMPÁÑANOS ─── */
-  .texto-invitacion {
-    color: #ffffff;
-    text-shadow:
-      0 0 8px rgba(34, 255, 102, 0.5),
-      0 1px 4px rgba(0, 0, 0, 0.4);
-  }
-
   /* ─── SÁBADO / MARZO ─── */
   .dia-mes {
     color: #b6ff3b;

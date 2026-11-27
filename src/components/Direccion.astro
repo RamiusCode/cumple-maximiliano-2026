@@ -14,7 +14,7 @@
       <div class="foto-lugar">
         <img
           src="/imagenes/direccion.png"
-          alt="Brazza Rodizio y Churrasquería"
+          alt="Restaurant Brazza"
           loading="lazy"
           decoding="async"
         />
@@ -23,8 +23,8 @@
 
     <!-- INFO -->
     <div class="mb-6" id="info-direccion">
+      <p class="font-cormorant tipo-lugar">Restaurant</p>
       <p class="font-cormorant nombre-lugar">BRAZZA</p>
-      <p class="font-cormorant tipo-lugar">Rodizio y Churrasquería</p>
 
       <p class="font-cormorant direccion-lugar">
         <svg
@@ -41,6 +41,9 @@
           ></path>
         </svg>
         4to anillo Av. Bánzer
+      </p>
+      <p class="font-cormorant referencia-lugar">
+        Ubicado en la planta baja del centro comercial Las Brisas.
       </p>
 
       <p class="font-cormorant hora-dir">7:30 pm</p>
@@ -84,9 +87,10 @@
       partes: [
         "#titulo-direccion",
         "#icono-direccion",
-        "#info-direccion .nombre-lugar",
         "#info-direccion .tipo-lugar",
+        "#info-direccion .nombre-lugar",
         "#info-direccion .direccion-lugar",
+        "#info-direccion .referencia-lugar",
         "#info-direccion .hora-dir",
         "#boton-ubicacion",
       ],
@@ -177,7 +181,7 @@
   }
 
   .tipo-lugar {
-    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.22em;
@@ -195,6 +199,15 @@
     font-size: 1.35rem;
     font-weight: 600;
     color: #ffffff;
+  }
+
+  .referencia-lugar {
+    margin: 0.4rem auto 0;
+    max-width: 20rem;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.85);
   }
 
   /* ─── HORA ─── */
